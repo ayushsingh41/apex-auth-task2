@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ApexPlanet Auth Suite — Task 2 Interactive UI & Frontend Development" />
+  <title>ApexPlanet — Auth Suite</title>
+
+  <!-- ✅ Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- ✅ Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- ✅ Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <!-- ✅ Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- Page scroll progress bar -->
+  <div id="page-progress"></div>
+
+  <!-- Animated particle background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ══════════════════════════════════════
+       SUCCESS OVERLAY
+  ══════════════════════════════════════ -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <div class="success-icon" id="successIcon">✓</div>
+      <h3 id="successTitle">Account Created!</h3>
+      <p id="successMsg">Welcome to ApexPlanet. Your account is ready.</p>
+      <button class="btn-primary-apex" onclick="closeSuccess()">
+        <i class="bi bi-arrow-right me-1"></i>Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TOAST NOTIFICATION
+  ══════════════════════════════════════ -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="apexToast" class="toast apex-toast" role="alert">
+      <div class="toast-header">
+        <span class="text-primary-apex me-2"><i class="bi bi-bell-fill"></i></span>
+        <strong class="me-auto" id="toastTitle">Notification</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body" id="toastMsg"></div>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- ══════════════════════════════════════
+         NAVBAR (Reusable Component)
+    ══════════════════════════════════════ -->
+    <nav class="navbar navbar-expand-lg apex-nav">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <div class="brand-icon"><i class="bi bi-lightning-fill"></i></div>
+          Apex<span style="color:var(--accent)">Planet</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button"
+          data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list" style="color:var(--text-muted);font-size:1.4rem;"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto gap-1">
+            <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#auth">Get Started</a></li>
+            <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#infoModal">
+                About <span class="nav-badge">New</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+            </button>
+            <a href="#auth" class="btn-primary-apex d-none d-lg-inline-flex"
+               style="padding:.6rem 1.3rem;font-size:.88rem;">
+              <i class="bi bi-person-plus me-1"></i>Sign Up Free
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+         HERO SECTION
+    ══════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="deco deco-1"></div>
+      <div class="deco deco-2"></div>
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <!-- Left: Text Content -->
+          <div class="col-lg-6">
+            <div class="hero-badge reveal">
+              <span class="badge-dot"></span>
+              Task 2 — Bootstrap 5 Mastery
+            </div>
+
+            <h1 class="hero-title reveal reveal-delay-1">
+              Build Beautiful<br>
+              <span class="gradient-text">Interactive</span><br>
+              Experiences
+            </h1>
+
+            <p class="hero-sub reveal reveal-delay-2">
+              A complete frontend authentication suite featuring Bootstrap 5,
+              custom theming, real-time form validation, AJAX checks,
+              and pixel-perfect responsive design.
+            </p>
+
+            <div class="hero-btns reveal reveal-delay-3">
+              <a href="#auth" class="btn-primary-apex">
+                <i class="bi bi-rocket-takeoff me-1"></i>Get Started
+              </a>
+              <a href="#features" class="btn-outline-apex">
+                <i class="bi bi-play-circle me-1"></i>Explore Features
+              </a>
+            </div>
+
+            <!-- Feature chips — Bootstrap d-none d-md-flex used here -->
+            <div class="feature-chips reveal reveal-delay-4">
+              <div class="chip d-none d-sm-flex"><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</div>
+              <div class="chip"><i class="bi bi-lightning-fill"></i> AJAX Checks</div>
+              <div class="chip d-none d-md-flex"><i class="bi bi-shield-check"></i> Form Validation</div>
+              <div class="chip"><i class="bi bi-phone"></i> Mobile-First</div>
+            </div>
+
+            <!-- Animated stats -->
+            <div class="stats-strip reveal reveal-delay-4">
+              <div class="stat-item">
+                <div class="stat-num"><span class="count-up" data-target="12">0</span>+</div>
+                <div class="stat-label">Components</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num"><span class="count-up" data-target="5">0</span></div>
+                <div class="stat-label">API Checks</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Responsive</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual Card -->
+          <div class="col-lg-6">
+            <div class="hero-card-wrap reveal">
+              <div class="floating-card visual-card">
+                <div class="vc-header">
+                  <div class="vc-dot"></div>
+                  <div class="vc-dot"></div>
+                  <div class="vc-dot"></div>
+                  <div class="vc-title-bar"></div>
+                  <small style="color:var(--text-muted);font-size:.7rem;">apex-auth.js</small>
+                </div>
+                <div style="text-align:center;">
+                  <div class="vc-avatar"><i class="bi bi-person-fill"></i></div>
+                  <div style="font-family:var(--font-head);font-weight:700;color:var(--text);margin-bottom:.2rem;">Welcome Back</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);">Sign in to your account</div>
+                </div>
+                <div class="vc-fields">
+                  <div class="vc-field">
+                    <i class="bi bi-envelope vc-field-icon"></i>
+                    <div class="vc-field-text"></div>
+                  </div>
+                  <div class="vc-field">
+                    <i class="bi bi-lock vc-field-icon"></i>
+                    <div class="vc-field-text" style="width:40%;"></div>
+                  </div>
+                  <div class="vc-btn">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Sign In Securely
+                  </div>
+                </div>
+                <div class="vc-badge-top">
+                  <i class="bi bi-shield-check me-1"></i>SSL Secured
+                </div>
+                <div class="vc-badge-bottom">
+                  <i class="bi bi-lightning-fill me-1" style="color:var(--accent);"></i>Real-time validation
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         FEATURES SECTION
+    ══════════════════════════════════════ -->
+    <section class="section-pad" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-tag">Core Features</div>
+          <h2 class="section-title">Everything You Need</h2>
+          <p class="section-sub">Built with all technologies required in Task 2, pushed to advanced levels.</p>
+        </div>
+
+        <!-- Bootstrap GRID: 3 cols on lg, 2 on md, 1 on sm -->
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4 reveal">
+            <div class="feat-card">
+              <div class="feat-icon"><i class="bi bi-bootstrap-fill"></i></div>
+              <div class="feat-title">Bootstrap 5 Mastery</div>
+              <div class="feat-desc">Grid system, responsive utilities (d-none, d-md-block), Navbar, Carousel, Cards, Modals, and Buttons — all implemented correctly.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 reveal reveal-delay-1">
+            <div class="feat-card">
+              <div class="feat-icon"><i class="bi bi-palette-fill"></i></div>
+              <div class="feat-title">Custom Styling</div>
+              <div class="feat-desc">Full CSS custom property palette, Google Fonts (Syne + DM Sans), smooth hover effects, and a fully animated dark/light theme switcher.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 reveal reveal-delay-2">
+            <div class="feat-card">
+              <div class="feat-icon"><i class="bi bi-code-slash"></i></div>
+              <div class="feat-title">Form Handling with JS</div>
+              <div class="feat-desc">Real-time floating-label inputs, login & register validation, password match checks, strength meter, and show/hide toggle.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 reveal reveal-delay-1">
+            <div class="feat-card">
+              <div class="feat-icon"><i class="bi bi-cloud-check-fill"></i></div>
+              <div class="feat-title">AJAX Basics</div>
+              <div class="feat-desc">Async username/email checks via <code>fetch()</code> to <code>check.php</code> — no page reload. Shows live ✓/✗ indicators with debouncing.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 reveal reveal-delay-2">
+            <div class="feat-card">
+              <div class="feat-icon"><i class="bi bi-phone-fill"></i></div>
+              <div class="feat-title">Mobile-First Design</div>
+              <div class="feat-desc">Every component built mobile-first using Bootstrap breakpoints. Fully responsive from 320px to 4K displays.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 reveal reveal-delay-3">
+            <div class="feat-card">
+              <div class="feat-icon"><i class="bi bi-moon-stars-fill"></i></div>
+              <div class="feat-title">Dark / Light Theme</div>
+              <div class="feat-desc">One-click theme toggle with CSS variables. Preference persisted to localStorage. Smooth animated transitions across all components.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         AUTH SECTION (Login + Registration)
+    ══════════════════════════════════════ -->
+    <section class="auth-section" id="auth">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-tag">Authentication</div>
+          <h2 class="section-title">Login & Registration</h2>
+          <p class="section-sub">Full-featured forms with real-time validation and AJAX availability checks.</p>
+        </div>
+
+        <div class="row align-items-start g-5">
+
+          <!-- Left info panel — hidden on mobile (d-none d-lg-block) -->
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="reveal">
+              <h3 class="info-heading">Why create an account?</h3>
+              <div class="info-list">
+                <div class="info-item">
+                  <div class="info-icon"><i class="bi bi-lightning-fill"></i></div>
+                  <div>
+                    <div class="info-title">Real-time Form Validation</div>
+                    <div class="info-desc">Instant feedback as you type — email format, password strength, and match checks.</div>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon"><i class="bi bi-cloud-check"></i></div>
+                  <div>
+                    <div class="info-title">AJAX Username Check</div>
+                    <div class="info-desc">Checks availability via <code>fetch()</code> to PHP without reloading the page.</div>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                  <div>
+                    <div class="info-title">Password Strength Meter</div>
+                    <div class="info-desc">Visual feedback on your password's strength with actionable guidance.</div>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-icon"><i class="bi bi-google"></i></div>
+                  <div>
+                    <div class="info-title">Social Sign-In</div>
+                    <div class="info-desc">One-click login via Google or GitHub (UI demonstration).</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trust badges -->
+              <div class="trust-box">
+                <div class="trust-item"><i class="bi bi-check-circle-fill"></i> 256-bit SSL Encryption</div>
+                <div class="trust-item"><i class="bi bi-check-circle-fill"></i> GDPR Compliant</div>
+                <div class="trust-item"><i class="bi bi-check-circle-fill"></i> Zero data sold to third parties</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auth Card -->
+          <div class="col-12 col-lg-7 reveal reveal-delay-1">
+            <div class="auth-card">
+              <!-- Tab switcher -->
+              <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTabBtn" onclick="switchTab('login')">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </button>
+                <button class="auth-tab" id="registerTabBtn" onclick="switchTab('register')">
+                  <i class="bi bi-person-plus me-2"></i>Create Account
+                </button>
+              </div>
+
+              <!-- ─── LOGIN FORM ─── -->
+              <div class="auth-body" id="loginForm">
+                <p class="auth-subtext">Welcome back! Enter your credentials below.</p>
+
+                <div class="fl-group">
+                  <input type="email" class="fl-input" id="loginEmail" placeholder=" " autocomplete="email" />
+                  <label class="fl-label" for="loginEmail">Email Address</label>
+                  <i class="bi bi-envelope fl-icon"></i>
+                </div>
+                <div class="field-feedback" id="loginEmailFb"></div>
+
+                <div class="fl-group mt-1">
+                  <input type="password" class="fl-input pr-input" id="loginPw" placeholder=" " autocomplete="current-password" />
+                  <label class="fl-label" for="loginPw">Password</label>
+                  <i class="bi bi-lock fl-icon"></i>
+                  <button class="pw-toggle" onclick="togglePw('loginPw',this)" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div class="field-feedback" id="loginPwFb"></div>
+
+                <div class="auth-meta mt-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                  </div>
+                  <a href="#" class="forgot-link" data-bs-toggle="modal" data-bs-target="#forgotModal">
+                    Forgot password?
+                  </a>
+                </div>
+
+                <button class="btn-auth" onclick="handleLogin()">
+                  <span id="loginBtnText"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</span>
+                </button>
+
+                <div class="auth-divider">or continue with</div>
+
+                <div class="social-btns">
+                  <button class="btn-social" onclick="socialAuth('Google')">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    Google
+                  </button>
+                  <button class="btn-social" onclick="socialAuth('GitHub')">
+                    <i class="bi bi-github"></i> GitHub
+                  </button>
+                  <button class="btn-social" onclick="socialAuth('LinkedIn')">
+                    <i class="bi bi-linkedin" style="color:#0A66C2;"></i> LinkedIn
+                  </button>
+                </div>
+
+                <div class="auth-switch">
+                  Don't have an account? <a onclick="switchTab('register')">Create one free →</a>
+                </div>
+              </div>
+
+              <!-- ─── REGISTER FORM ─── -->
+              <div class="auth-body" id="registerForm" style="display:none;">
+                <p class="auth-subtext">Join ApexPlanet — it's free forever.</p>
+
+                <div class="fl-group">
+                  <input type="text" class="fl-input" id="regName" placeholder=" " autocomplete="name" />
+                  <label class="fl-label" for="regName">Full Name</label>
+                  <i class="bi bi-person fl-icon"></i>
+                </div>
+                <div class="field-feedback" id="regNameFb"></div>
+
+                <div class="fl-group mt-1">
+                  <input type="text" class="fl-input" id="regUsername" placeholder=" "
+                    autocomplete="username" oninput="ajaxCheckUsername(this)" />
+                  <label class="fl-label" for="regUsername">Username</label>
+                  <i class="bi bi-at fl-icon"></i>
+                  <span class="ajax-check" id="usernameCheck"></span>
+                </div>
+                <div class="field-feedback" id="regUsernameFb"></div>
+
+                <div class="fl-group mt-1">
+                  <input type="email" class="fl-input" id="regEmail" placeholder=" "
+                    autocomplete="email" oninput="ajaxCheckEmail(this)" />
+                  <label class="fl-label" for="regEmail">Email Address</label>
+                  <i class="bi bi-envelope fl-icon"></i>
+                  <span class="ajax-check" id="emailCheck"></span>
+                </div>
+                <div class="field-feedback" id="regEmailFb"></div>
+
+                <div class="fl-group mt-1">
+                  <input type="password" class="fl-input pr-input" id="regPw" placeholder=" "
+                    autocomplete="new-password" oninput="checkPwStrength(this)" />
+                  <label class="fl-label" for="regPw">Password</label>
+                  <i class="bi bi-lock fl-icon"></i>
+                  <button class="pw-toggle" onclick="togglePw('regPw',this)" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <!-- Password strength meter -->
+                <div class="pw-strength" id="pwStrength">
+                  <div class="pw-strength-bars">
+                    <div class="pw-bar" id="bar1"></div>
+                    <div class="pw-bar" id="bar2"></div>
+                    <div class="pw-bar" id="bar3"></div>
+                    <div class="pw-bar" id="bar4"></div>
+                  </div>
+                  <div class="pw-strength-label" id="pwStrengthLabel">Enter a password</div>
+                </div>
+
+                <div class="fl-group mt-2">
+                  <input type="password" class="fl-input pr-input" id="regConfirm" placeholder=" "
+                    autocomplete="new-password" oninput="checkPwMatch()" />
+                  <label class="fl-label" for="regConfirm">Confirm Password</label>
+                  <i class="bi bi-lock-fill fl-icon"></i>
+                  <button class="pw-toggle" onclick="togglePw('regConfirm',this)" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div class="field-feedback" id="regConfirmFb"></div>
+
+                <div class="form-check terms-check my-3">
+                  <input class="form-check-input" type="checkbox" id="termsCheck">
+                  <label class="form-check-label" for="termsCheck">
+                    I agree to the
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a>
+                    and <a href="#">Privacy Policy</a>
+                  </label>
+                </div>
+
+                <button class="btn-auth" onclick="handleRegister()">
+                  <span id="regBtnText"><i class="bi bi-person-plus me-2"></i>Create Account</span>
+                </button>
+
+                <div class="auth-divider">or sign up with</div>
+
+                <div class="social-btns">
+                  <button class="btn-social" onclick="socialAuth('Google')">
+                    <svg width="16" height="16" viewBox="0 0 24 24">
+                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    Google
+                  </button>
+                  <button class="btn-social" onclick="socialAuth('GitHub')">
+                    <i class="bi bi-github"></i> GitHub
+                  </button>
+                </div>
+
+                <div class="auth-switch">
+                  Already have an account? <a onclick="switchTab('login')">Sign in →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         TESTIMONIALS CAROUSEL
+    ══════════════════════════════════════ -->
+    <section class="section-pad" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-tag">Testimonials</div>
+          <h2 class="section-title">What Our Users Say</h2>
+        </div>
+
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row justify-content-center">
+                <div class="col-12 col-lg-6">
+                  <div class="carousel-card">
+                    <div class="testimonial-avatar">R</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-name">Riya Sharma</div>
+                    <div class="testimonial-role">Frontend Developer, Bangalore</div>
+                    <div class="testimonial-text">"The real-time validation and AJAX checks make this feel like a production-grade app. Incredibly smooth UX."</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-12 col-lg-6">
+                  <div class="carousel-card">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-name">Ayush Singh</div>
+                    <div class="testimonial-role">B.Tech Student</div>
+                    <div class="testimonial-text">"Dark mode + animations make this the most polished Bootstrap project I've seen. The password strength meter is chef's kiss."</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row justify-content-center">
+                <div class="col-12 col-lg-6">
+                  <div class="carousel-card">
+                    <div class="testimonial-avatar">D</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="testimonial-name">Diwakar Chandra</div>
+                    <div class="testimonial-role">Full Stack Developer</div>
+                    <div class="testimonial-text">"Completely mobile-first and accessible. The floating labels and micro-interactions are exactly what modern auth should look like."</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+            <i class="bi bi-chevron-left carousel-arrow"></i>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+            <i class="bi bi-chevron-right carousel-arrow"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         FOOTER (Reusable Component)
+    ══════════════════════════════════════ -->
+    <footer class="apex-footer">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Brand -->
+          <div class="col-12 col-lg-4">
+            <div class="footer-brand">
+              <i class="bi bi-lightning-fill" style="color:var(--accent);"></i>
+              Apex<span style="color:var(--primary-lt)">Planet</span>
+            </div>
+            <p class="footer-desc">
+              Task 2 — Interactive UI & Frontend Development. Built with
+              Bootstrap 5, custom CSS, and vanilla JavaScript.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick links -->
+          <div class="col-6 col-lg-2">
+            <div class="footer-heading">Quick Links</div>
+            <ul class="footer-links">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#auth">Sign Up</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+            </ul>
+          </div>
+
+          <!-- Tech stack -->
+          <div class="col-6 col-lg-2">
+            <div class="footer-heading">Tech Stack</div>
+            <ul class="footer-links">
+              <li><a href="#">Bootstrap 5</a></li>
+              <li><a href="#">Vanilla JS</a></li>
+              <li><a href="#">CSS Variables</a></li>
+              <li><a href="#">Google Fonts</a></li>
+              <li><a href="#">PHP AJAX</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="col-12 col-lg-4">
+            <div class="footer-heading">Newsletter</div>
+            <p class="footer-nl-text">Stay updated with the latest from ApexPlanet.</p>
+            <div class="footer-nl-form">
+              <input type="email" id="nlEmail" placeholder="your@email.com" class="footer-nl-input" />
+              <button onclick="subscribeNewsletter()" class="footer-nl-btn">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 ApexPlanet Software Pvt. Ltd. All rights reserved.</p>
+          <p>Made with <i class="bi bi-heart-fill" style="color:var(--danger);"></i> by Ayush Singh — Task 2</p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <!-- ══════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════ -->
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="forgotModalLabel">
+            <i class="bi bi-key me-2 text-primary-apex"></i>Reset Password
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="auth-subtext">Enter your email and we'll send you a reset link.</p>
+          <div class="fl-group">
+            <input type="email" class="fl-input" id="forgotEmail" placeholder=" " />
+            <label class="fl-label" for="forgotEmail">Email Address</label>
+            <i class="bi bi-envelope fl-icon"></i>
+          </div>
+          <button class="btn-auth mt-2" onclick="handleForgot()">
+            <span><i class="bi bi-send me-2"></i>Send Reset Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms Modal -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="termsModalLabel">
+            <i class="bi bi-file-text me-2 text-primary-apex"></i>Terms of Service
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-scroll">
+          <h6 class="modal-section-title">1. Acceptance</h6>
+          <p class="modal-para">By creating an account on ApexPlanet, you agree to these terms and our privacy policy. This project is a demonstration built as part of ApexPlanet Internship Task 2.</p>
+          <h6 class="modal-section-title">2. User Responsibilities</h6>
+          <p class="modal-para">You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
+          <h6 class="modal-section-title">3. Privacy</h6>
+          <p class="modal-para">We do not store any personal data in this demonstration. All form submissions are handled client-side for educational purposes only.</p>
+          <h6 class="modal-section-title">4. Intellectual Property</h6>
+          <p class="modal-para">All content and code in this project is created for ApexPlanet Software Pvt. Ltd. Internship Task 2 submission.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Info Modal -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="infoModalLabel">
+            <i class="bi bi-info-circle me-2 text-primary-apex"></i>About This Project
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="about-center">
+            <div class="about-icon">⚡</div>
+            <h5 class="about-title">Task 2 — Interactive UI</h5>
+            <p class="about-sub">ApexPlanet Software Pvt. Ltd. Internship</p>
+          </div>
+          <div class="about-details">
+            <p><strong>Developer:</strong> Ayush Singh</p>
+            <p><strong>Timeline:</strong> Days 13–24</p>
+            <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript ES6+, Bootstrap 5.3, PHP (AJAX), Google Fonts, Bootstrap Icons</p>
+            <p><strong>Features:</strong> Responsive layout, floating-label forms, real-time validation, password strength meter, show/hide toggle, AJAX simulation, dark/light theme, carousel, modals, navbar, footer.</p>
+            <p><strong>Deliverable:</strong> Responsive Login & Registration UI with animations, submitted via GitHub repo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- ✅ Custom JS -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
